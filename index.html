@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse — Rhythm workstation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 36 34"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+        >
+          <path d="M3 14v7m7-13v18M17 3v28M24 9v16M31 14v6" /></svg
+        >Pulse
+      </div>
+      <button id="project"><span id="name"></span><i>ChevronDown</i></button>
+      <div class="transport">
+        <button id="stop" title="Stop and rewind"><i>Square</i></button
+        ><button id="play" title="Play / Pause (Space)"><i>Play</i></button
+        ><button id="record" title="Record pads and keys into loop (R)">
+          <i>Circle</i>
+        </button>
+      </div>
+      <div class="tempo">
+        <input
+          id="bpm"
+          aria-label="Tempo"
+          type="number"
+          min="45"
+          max="220"
+        /><small>BPM</small>
+        <div>
+          <button id="up"><i>ChevronUp</i></button
+          ><button id="down"><i>ChevronDown</i></button>
+        </div>
+      </div>
+      <button id="swing">Swing <b></b></button>
+      <div class="actions">
+        <button id="undo" title="Undo"><i>Undo2</i></button
+        ><button id="redo" title="Redo"><i>Redo2</i></button
+        ><button id="help" title="Help and shortcuts"><i>HelpCircle</i></button
+        ><button id="export"><i>Download</i>Export</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h2><i>Library</i>Sound Library</h2>
+        <label class="search"
+          ><i>Search</i
+          ><input id="query" placeholder="Search sounds…" type="search"
+        /></label>
+        <div id="filters"></div>
+        <div class="shelf">
+          <span id="count"></span
+          ><button id="design" title="Design a synth sound">
+            <i>Waves</i>Synth</button
+          ><button id="fav" title="Show favorites"><i>Star</i></button>
+        </div>
+        <div id="library"></div>
+        <footer>
+          <button id="import"><i>Upload</i>Import</button
+          ><button id="mic"><i>Mic</i>Record</button>
+        </footer>
+      </aside>
+      <section>
+        <article class="sequencer">
+          <div class="bar">
+            <h2><i>ListMusic</i>Sequencer</h2>
+            <div class="patterns">
+              <span>Pattern</span>
+              <div id="patterns"></div>
+            </div>
+            <button id="length"></button
+            ><button id="more" title="Pattern tools"><i>Ellipsis</i></button>
+          </div>
+          <div class="scroll"><div id="grid"></div></div>
+          <div class="under">
+            <button id="add"><i>Plus</i>Add track</button
+            ><span>Right-click a step to edit note &amp; velocity</span>
+          </div>
+        </article>
+        <article id="editor">
+          <div class="bar">
+            <div id="tabs"></div>
+            <button id="midi" title="Connect a MIDI input">
+              <i>Cable</i>MIDI
+            </button>
+          </div>
+          <div id="panel"></div>
+        </article>
+      </section>
+    </main>
+    <dialog><div id="dialog"></div></dialog>
+    <div id="toast" role="status"></div>
+    <input type="file" hidden multiple accept="audio/*" id="files" /><input
+      type="file"
+      hidden
+      multiple
+      webkitdirectory
+      id="folder"
+    /><input type="file" hidden accept=".pulse" id="open" />
+    <script src="icons.js"></script>
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
